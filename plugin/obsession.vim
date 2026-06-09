@@ -38,7 +38,9 @@ function! s:dispatch(bang, file) abort
       \ && filereadable(file)
       \ && getfsize(file) > 0
       \ && readfile(file, '', 1)[0] !=# 'let SessionLoad = 1'
-      return 'mksession '.fnameescape(file)
+	  "utylee
+      " return 'mksession '.fnameescape(file)
+      return 'mksession! '.fnameescape(file)
     endif
     let g:this_obsession = file
     let error = s:persist()
@@ -75,8 +77,13 @@ function! s:persist() abort
       execute 'mksession!' fnameescape(tmp)
       let v:this_session = g:this_obsession
       let body = readfile(tmp)
-      call insert(body, 'let g:this_session = v:this_session', -3)
-      call insert(body, 'let g:this_obsession = v:this_session', -3)
+	  "
+	  " utylee patch
+      " call insert(body, 'let g:this_session = v:this_session', -3)
+      " call insert(body, 'let g:this_obsession = v:this_session', -3)
+      call insert(body, 'g:this_session = v:this_session', -3)
+      call insert(body, 'g:this_obsession = v:this_session', -3)
+	  "
       if type(get(g:, 'obsession_append')) == type([])
         for line in g:obsession_append
           call insert(body, line, -3)
